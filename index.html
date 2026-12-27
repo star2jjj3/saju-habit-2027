@@ -116,10 +116,18 @@ function trackEvent(name, params){
   .hero-points{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 6px;margin:20px 0 24px;padding:0;list-style:none}
   .hero-points li{background:transparent;border:1px solid var(--line);border-radius:var(--radius);padding:6px 11px;font-size:.78rem;font-weight:600;color:var(--ink);letter-spacing:.01em}
   .sample{position:relative;overflow:hidden;margin:22px 0}
-  .sample .blur{filter:blur(7px);opacity:.7;pointer-events:none;user-select:none}
-  .sample-tag{position:absolute;top:14px;right:14px;background:var(--ink);color:var(--bg);font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:5px 9px;border-radius:var(--radius);z-index:2}
-  .sample h3{font-family:"Gowun Batang",serif;font-size:1.2rem}
-  .mini-bars{display:grid;gap:9px;margin-top:14px}
+  .sample-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sample-lead{font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--sub)}
+  .sample-tag{background:var(--ink);color:var(--bg);font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:5px 9px;border-radius:var(--radius);z-index:2;flex:none}
+  .sample-list{list-style:none;margin:8px 0 0;padding:0}
+  .sample-item{padding:13px 0 12px}
+  .sample-item + .sample-item{border-top:1px solid var(--line-strong)}
+  .sample-name{margin:0;font-family:"Gowun Batang",serif;font-size:1rem;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+  .sample-no{display:inline-block;min-width:16px;margin-right:7px;color:var(--accent);font-weight:700}
+  .sample-blur{filter:blur(7px);opacity:.68;pointer-events:none;user-select:none;margin-top:9px;overflow:hidden}
+  .sample-val{margin:0;font-size:.82rem;font-weight:700;color:var(--ink)}
+  .sample-val + .sample-val{margin-top:4px}
+  .mini-bars{display:grid;gap:7px}
   .mini-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;font-size:.84rem;font-weight:700}
   .track{height:8px;border-radius:0;background:var(--surface2);overflow:hidden}
   .fill{height:100%;border-radius:0}
@@ -282,8 +290,8 @@ function trackEvent(name, params){
   .teaser-blur-line{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:11px 13px;overflow:hidden}
   .calc-basis{background:var(--surface2);border:1px solid var(--line);border-left:2px solid var(--line-strong);border-radius:var(--radius);padding:13px 15px;font-weight:600;color:var(--ink);line-height:1.65}
 
-  /* ── 오프닝 인트로: 1.5초 먹선 · 命 낙관 (동양미 v3) ──
-     0~0.35s 먹선 확장 → 0.32~0.87s 제목 · 0.38~0.84s 命 낙관 → 0.95s부터 페이드아웃(JS) → ~1.5s DOM 제거 */
+  /* ── 오프닝 인트로: 2.0초 먹선 · 命 낙관 (동양미 v3) ──
+     0~0.35s 먹선 확장 → 0.32~0.87s 제목 · 0.38~0.84s 命 낙관 → 1.45s부터 페이드아웃(JS) → ~2.0s DOM 제거 */
   .intro{position:fixed; inset:0; z-index:9999; background:var(--bg); color:var(--ink);
     display:flex; align-items:center; justify-content:center; padding:24px; cursor:pointer;
     -webkit-tap-highlight-color:transparent; opacity:1; transition:opacity .5s ease}
@@ -310,7 +318,7 @@ function trackEvent(name, params){
 </style>
 </head>
 <body>
-<!-- 오프닝 인트로 (1.5초): 먹선 · 命 낙관. 탭/클릭 스킵 · 세션 1회 · prefers-reduced-motion 존중 · aria-hidden. 랜딩은 뒤에 그대로 렌더링됨 -->
+<!-- 오프닝 인트로 (2.0초): 먹선 · 命 낙관. 탭/클릭 스킵 · 세션 1회 · prefers-reduced-motion 존중 · aria-hidden. 랜딩은 뒤에 그대로 렌더링됨 -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-inner">
     <span class="intro-rule"></span>
@@ -340,8 +348,8 @@ function trackEvent(name, params){
   el.addEventListener("click", skip);
   el.addEventListener("touchstart", skip, {passive:true});
   el.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " " || e.key === "Escape") skip(); });
-  /* 0.95s 페이드 시작 → 1.45s 사라짐 → 1.48s DOM 제거 (총 ≤1.5s) */
-  t1 = setTimeout(function(){ fade(500); }, 950);
+  /* 1.45s 페이드 시작 → 1.95s 사라짐 → 1.98s DOM 제거 (총 ≤2.0s) */
+  t1 = setTimeout(function(){ fade(500); }, 1450);
 })();
 </script>
 <main class="wrap">
@@ -361,19 +369,38 @@ function trackEvent(name, params){
     </div>
 
     <div class="card sample" aria-hidden="true">
-      <span class="sample-tag">결과 샘플</span>
-      <div class="blur">
-        <h3>타고난 나 ↔ 지금의 나</h3>
-        <p class="small sub">일간은 ○○, 타고난 기운은 ○○이 가장 강해요.</p>
-        <div class="mini-bars">
-          <div class="mini-row"><span>목 시작</span><div class="track"><div class="fill" style="width:72%;background:var(--wood)"></div></div></div>
-          <div class="mini-row"><span>화 표현</span><div class="track"><div class="fill" style="width:38%;background:var(--fire)"></div></div></div>
-          <div class="mini-row"><span>토 안정</span><div class="track"><div class="fill" style="width:55%;background:var(--earth)"></div></div></div>
-          <div class="mini-row"><span>금 정리</span><div class="track"><div class="fill" style="width:24%;background:var(--metal)"></div></div></div>
-          <div class="mini-row"><span>수 휴식</span><div class="track"><div class="fill" style="width:63%;background:var(--water)"></div></div></div>
-        </div>
-        <p class="small" style="margin-top:14px">겹치는 강점 하나 · 부딪히는 지점 하나 · 2027년 기회의 달과 조심할 달</p>
+      <div class="sample-top">
+        <span class="sample-lead">무료 결과에 담기는 목차</span>
+        <span class="sample-tag">결과 샘플</span>
       </div>
+      <ol class="sample-list">
+        <li class="sample-item">
+          <p class="sample-name"><span class="sample-no">1</span>타고난 오행 vs 지금 습관 5축</p>
+          <div class="sample-blur">
+            <div class="mini-bars">
+              <div class="mini-row"><span>목 시작</span><div class="track"><div class="fill" style="width:72%;background:var(--wood)"></div></div></div>
+              <div class="mini-row"><span>화 표현</span><div class="track"><div class="fill" style="width:38%;background:var(--fire)"></div></div></div>
+              <div class="mini-row"><span>토 안정</span><div class="track"><div class="fill" style="width:55%;background:var(--earth)"></div></div></div>
+              <div class="mini-row"><span>금 정리</span><div class="track"><div class="fill" style="width:24%;background:var(--metal)"></div></div></div>
+              <div class="mini-row"><span>수 휴식</span><div class="track"><div class="fill" style="width:63%;background:var(--water)"></div></div></div>
+            </div>
+            <p class="sample-val" style="margin-top:8px">목 34% · 화 22% · 토 11% · 금 22% · 수 11%</p>
+          </div>
+        </li>
+        <li class="sample-item">
+          <p class="sample-name"><span class="sample-no">2</span>겹치는 강점 · 부딪히는 지점</p>
+          <div class="sample-blur">
+            <p class="sample-val">겹치는 강점 — 시작하는 힘으로 빠르게 실험하는 편</p>
+            <p class="sample-val">부딪히는 지점 — 마무리에서 지쳐요</p>
+          </div>
+        </li>
+        <li class="sample-item">
+          <p class="sample-name"><span class="sample-no">3</span>2027 기회의 달 · 조심할 달</p>
+          <div class="sample-blur">
+            <p class="sample-val">기회의 달 ○○월 · 조심할 달 ○○월</p>
+          </div>
+        </li>
+      </ol>
     </div>
 
     <button class="btn" id="btn-start" type="button">생년월일 입력하고 시작하기</button>
