@@ -19,19 +19,21 @@
 <meta name="twitter:title" content="타고난 나 vs 지금의 나 — 사주 × 습관 대조" />
 <meta name="twitter:description" content="타고난 사주랑 지금 내 습관, 어디서 부딪힐까? 만세력 계산과 습관 10문항으로 강점 하나, 부딪히는 지점 하나를 보여줘요." />
 <meta name="twitter:image" content="https://star2jjj3.github.io/saju-habit-2027/og-image.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBGY969XSH"></script>
 <script>
-/* 분석 이벤트 자리: GA4 측정 ID가 정해지면 여기에 gtag.js 로드와
-   gtag('config', 'G-...')를 추가하면 아래 이벤트가 바로 잡힌다.
-   측정 ID가 없는 지금은 dataLayer에만 쌓이고 어디에도 전송되지 않는다.
-   생년월일 등 개인정보는 이벤트에 넣지 않는다. */
+/* GA4 측정 ID G-RBGY969XSH. 생년월일 등 개인정보는 이벤트에 넣지 않는다.
+   config의 send_page_view:false로 태그 로드 시 page_view를 끄고,
+   page_view는 GA4 향상된 측정이 페이지 로드마다 보내는 1건만 집계한다(수동으로 또 보내면 2건이 되어 보내지 않음).
+   아래 trackEvent는 survey_complete · demand_click 두 이벤트에만 쓴다. */
 window.dataLayer = window.dataLayer || [];
-function gtag(){ window.dataLayer.push(arguments); }
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-RBGY969XSH', { send_page_view: false });
 function trackEvent(name, params){
-  var payload = {event: name};
-  if(params){ for(var k in params){ if(Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
-  window.dataLayer.push(payload);
+  var safe = {};
+  if(params){ for(var k in params){ if(Object.prototype.hasOwnProperty.call(params, k)) safe[k] = params[k]; } }
+  gtag('event', name, safe);
 }
-trackEvent("page_view", {page_title: document.title});
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -497,6 +499,7 @@ trackEvent("page_view", {page_title: document.title});
       <p class="calc-basis">계산 기준 한 줄: 오행 비중은 월지(태어난 달의 지지) 2배 가중 · 태어난 시간을 모르면 시주를 빼고 세 기둥으로 계산 · 서머타임 기간 출생은 기록 시각에서 1시간 빼고 보정해 계산합니다.<br />동경 135° 표준시 기준 (진태양시 미적용)</p>
       <p>계산 기준: 입춘·절기 경계는 태양 황경으로 계산했고, 절입 시각 전후 몇 시간 안에 태어나셨다면 다른 만세력과 경계 판정이 다를 수 있어요. 태양시 보정(지역 경도 차이)은 적용하지 않았습니다. 서머타임은 IANA 시간대 데이터베이스의 Asia/Seoul 규칙(1948~1951년, 1955~1960년, 1987년 5월 10일 02:00~10월 11일 03:00, 1988년 5월 8일 02:00~10월 9일 03:00)을 기준으로, 해당 기간에 태어나신 경우 기록된 시각에서 1시간을 빼 표준시로 환산해 계산합니다. 다만 서머타임 종료일 새벽의 중복 시간대(1987·1988년 02:00~02:59 등)는 기록된 시각만으로는 서머타임 시각인지 표준시인지 구분할 수 없어, 이 프로그램에서는 서머타임 시각으로 보고 보정합니다.</p>
       <p>이 결과는 자기 이해를 돕는 참고용이에요. 미래를 단정하거나 의학·투자 판단을 대신하지 않습니다.</p>
+      <p>방문 및 버튼 클릭 통계를 위해 Google Analytics(GA4) 익명 쿠키를 사용합니다. 생년월일과 응답 내용은 전송되지 않습니다.</p>
     </footer>
   </section>
 </main>
@@ -1411,7 +1414,7 @@ document.getElementById("btn-demand").addEventListener("click", function(){
   btn.disabled = true;
   btn.textContent = "관심 표시 완료";
   var msg = document.getElementById("demand-msg");
-  msg.textContent = "고마워요. 아직 준비 중인 상품이라 결제는 받지 않았어요. 이 표시는 이 화면에서만 확인되고 따로 저장되지는 않으니, 정식 오픈 소식을 받으려면 이 페이지를 다시 찾아와 주세요.";
+  msg.textContent = "고마워요. 아직 준비 중인 상품이라 결제는 받지 않았어요. 이 클릭은 어떤 상품이 궁금한지 익명으로 집계하는 관심 표시(Google Analytics)로만 셉니다. 결제 정보, 연락처, 생년월일은 저장하거나 전송하지 않아요. 정식 오픈 소식은 이 페이지에서 다시 알려드릴게요.";
   msg.classList.add("on");
 });
 
