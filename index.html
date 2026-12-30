@@ -238,6 +238,11 @@ var CONTENT_VERSION = "v15q-domain";
   .paid-scope b{font-weight:800}
   .paid ul{margin:12px 0;padding-left:18px}
   .paid li{margin-bottom:5px}
+  .demand-note{margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  .demand-note p{margin:0}
+  .demand-note .dn-title{display:flex;align-items:center;gap:7px;font-family:"Gowun Batang",serif;font-size:1.05rem;font-weight:700;line-height:1.5;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
+  .demand-note .dn-title::before{content:"";flex:none;width:6px;height:6px;background:var(--accent);border-radius:1px}
+  .demand-note .dn-sub{font-size:.92rem;line-height:1.65;font-weight:600;color:var(--sub)}
   .demand-msg{display:none;margin-top:14px;background:var(--gold-soft);border-left:2px solid var(--gold);border-radius:var(--radius);padding:14px 16px;font-weight:700}
   .demand-msg.on{display:block}
   .toast{
@@ -630,8 +635,11 @@ var CONTENT_VERSION = "v15q-domain";
         <li>내 타고난 기질과 요즘 습관을 반영한 달별 실천 포인트</li>
         <li>무료에서 부딪힌다고 나온 충돌 축 처방전</li>
       </ul>
-      <p class="small sub">아직 판매를 시작하지 않았어요. 아래 버튼은 결제가 아니라, 만들 가치가 있는지 확인하는 관심 표시입니다.</p>
-      <button class="btn" id="btn-demand" type="button">열리면 보고 싶어요 (결제 아님)</button>
+      <div class="demand-note">
+        <p class="dn-title">전체 풀이는 출시 준비 중이에요.</p>
+        <p class="dn-sub">눌러도 결제되지 않아요. 얼마나 기다리시는지 확인한 뒤 오픈할게요.</p>
+      </div>
+      <button class="btn" id="btn-demand" type="button">내 2027 전체 풀이 받아보기</button>
       <div class="demand-msg" id="demand-msg" role="status"></div>
     </div>
 
@@ -1628,7 +1636,7 @@ function renderResult(){
   /* 수요 확인 버튼 초기화 */
   var demandBtn = document.getElementById("btn-demand");
   demandBtn.disabled = false;
-  demandBtn.textContent = "열리면 보고 싶어요 (결제 아님)";
+  demandBtn.textContent = "내 2027 전체 풀이 받아보기";
   document.getElementById("demand-msg").classList.remove("on");
 }
 
@@ -1741,9 +1749,9 @@ document.getElementById("btn-demand").addEventListener("click", function(){
   trackEvent("demand_click", {product: "2027_report", price_krw: 3900, content_version: CONTENT_VERSION});
   var btn = document.getElementById("btn-demand");
   btn.disabled = true;
-  btn.textContent = "관심 표시 완료";
+  btn.textContent = "확인 완료";
   var msg = document.getElementById("demand-msg");
-  msg.textContent = "고마워요. 아직 준비 중인 상품이라 결제는 받지 않았어요. 이 클릭은 어떤 상품이 궁금한지 익명으로 집계하는 관심 표시(Google Analytics)로만 셉니다. 결제 정보, 연락처, 생년월일은 저장하거나 전송하지 않아요. 정식 오픈 소식은 이 페이지에서 다시 알려드릴게요.";
+  msg.innerHTML = "기다려 주셔서 감사합니다.<br>곧 전체 풀이로 찾아뵙겠습니다.";
   msg.classList.add("on");
 });
 
