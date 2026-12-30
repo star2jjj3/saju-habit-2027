@@ -48,6 +48,7 @@ var CONTENT_VERSION = "v15q-domain";
     --bg:#f8f8f6; --surface:#ffffff; --surface2:#f1f1ee; --ink:#111111; --sub:#555550;
     --line:#d4d4ce; --line-strong:#111111;
     --accent:#b8282b; --accent-ink:#ffffff; --accent-soft:#f9eded;
+    --key:#a62023;
     --gold:#785b18; --gold-soft:#f4f1e6;
     --wood:#1f6f4a; --fire:#b8282b; --earth:#8a6510; --metal:#56606a; --water:#1d4e89;
     --print-bg:#111111; --print-fg:#f3f3ef; --print-sub:#b9b9b2; --print-accent:#e6a1a2;
@@ -59,6 +60,7 @@ var CONTENT_VERSION = "v15q-domain";
       --bg:#0f0f0e; --surface:#171716; --surface2:#222220; --ink:#f3f3ef; --sub:#a8a8a2;
       --line:#343430; --line-strong:#f3f3ef;
       --accent:#e26063; --accent-ink:#111111; --accent-soft:#2a1819;
+      --key:#ee8386;
       --gold:#d4b464; --gold-soft:#2a2618;
       --wood:#7cc59c; --fire:#e26063; --earth:#d6a84a; --metal:#aab2bc; --water:#7db2e6;
       --print-bg:#0a0a09; --print-fg:#f3f3ef; --print-sub:#a8a8a2; --print-accent:#e6a1a2;
@@ -303,9 +305,10 @@ var CONTENT_VERSION = "v15q-domain";
   .area-list{display:grid;gap:12px;margin-top:14px}
   @media(min-width:560px){.area-list{grid-template-columns:1fr 1fr}}
   .area{border:1px solid var(--line);border-top:2px solid var(--line-strong);border-radius:var(--radius);background:var(--surface2);padding:16px 14px;min-width:0}
-  .area-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap;margin-bottom:9px}
-  .area-title{font-family:"Gowun Batang",serif;font-size:1.16rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-  .area-no{display:inline-block;min-width:15px;margin-right:5px;color:var(--accent);font-weight:700}
+  .area-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap;margin:0 0 18px;border-left:3px solid var(--accent);padding-left:10px}
+  .area-title{font-family:"Gowun Batang",serif;font-size:1.32rem;font-weight:700;letter-spacing:-.01em;line-height:1.32;color:var(--key)}
+  .area-no{display:inline-block;min-width:17px;margin-right:6px;color:inherit;font-weight:700;font-size:1.04em}
+  .d-key{color:var(--key);font-weight:700}
   .area-map{font-size:.74rem;font-weight:700;color:var(--sub);letter-spacing:.01em;line-height:1.45}
   .area-map b{font-weight:800}
   .area-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
@@ -1242,36 +1245,36 @@ var DOMAINS = [
 ];
 var DOMAIN_COPY = {
   "재물":{
-    bornHi:"타고난 토 기운이 받쳐 주니 쌓고 지키는 힘이 강한 편이고,",
-    bornLo:"타고난 토 기운은 얇아 쌓고 지키는 힘이 약한 편인데,",
+    bornHi:"타고난 <span class='d-key'>토 기운</span>이 받쳐 주니 쌓고 지키는 힘이 강한 편이고,",
+    bornLo:"타고난 <span class='d-key'>토 기운</span>은 얇아 쌓고 지키는 힘이 약한 편인데,",
     habitHi:" 요즘 돈을 모으는 습관은 꽤 잡혀 있어요.",
     habitLo:" 요즘 돈을 모으는 습관은 아직 흔들리고 있어요.",
-    subHi:"보조축인 금 기운의 정리 습관도 받쳐 주니, 고정 지출을 정리해 줄이면 재물 쪽이 안정돼요.",
-    subLo:"보조축인 금 기운의 정리 습관은 아직 약하니, 고정 지출 하나만 끊으면 재물 쪽이 안정돼요."
+    subHi:"보조축인 금 기운의 정리 습관도 받쳐 주니, <span class='d-key'>고정 지출을 정리해 줄이면</span> 재물 쪽이 안정돼요.",
+    subLo:"보조축인 금 기운의 정리 습관은 아직 약하니, <span class='d-key'>고정 지출 하나만 끊으면</span> 재물 쪽이 안정돼요."
   },
   "직업/공부":{
-    bornHi:"타고난 목 기운이 받쳐 주니 시작하고 넓혀 가는 힘이 강한 편이고,",
-    bornLo:"타고난 목 기운은 얇아 시작하는 힘이 약한 편인데,",
+    bornHi:"타고난 <span class='d-key'>목 기운</span>이 받쳐 주니 시작하고 넓혀 가는 힘이 강한 편이고,",
+    bornLo:"타고난 <span class='d-key'>목 기운</span>은 얇아 시작하는 힘이 약한 편인데,",
     habitHi:" 요즘 시작하고 넓혀 가는 습관은 꽤 잘 이어 가고 있어요.",
     habitLo:" 요즘 시작하고 넓혀 가는 습관은 미루는 쪽으로 기울어 있어요.",
-    subHi:"보조축인 금 기운의 결단 습관도 받쳐 주니, 할 일을 줄여 하나씩 끝내면 직업·공부 쪽이 안정돼요.",
-    subLo:"보조축인 금 기운의 결단 습관은 아직 약하니, 오늘 할 일 하나만 끝내는 것부터 시작하면 직업·공부 쪽이 안정돼요."
+    subHi:"보조축인 금 기운의 결단 습관도 받쳐 주니, <span class='d-key'>할 일을 줄여 하나씩 끝내면</span> 직업·공부 쪽이 안정돼요.",
+    subLo:"보조축인 금 기운의 결단 습관은 아직 약하니, 오늘 <span class='d-key'>할 일 하나만 끝내는 것부터</span> 시작하면 직업·공부 쪽이 안정돼요."
   },
   "연애/관계":{
-    bornHi:"타고난 화 기운이 받쳐 주니 감정을 드러내는 힘이 강한 편이고,",
-    bornLo:"타고난 화 기운은 얇아 표현하는 힘이 약한 편인데,",
+    bornHi:"타고난 <span class='d-key'>화 기운</span>이 받쳐 주니 감정을 드러내는 힘이 강한 편이고,",
+    bornLo:"타고난 <span class='d-key'>화 기운</span>은 얇아 표현하는 힘이 약한 편인데,",
     habitHi:" 요즘 표현하는 습관은 꽤 살아 있어요.",
     habitLo:" 요즘 표현하는 습관은 약해 하고 싶은 말을 삼키기 쉬워요.",
-    subHi:"보조축인 수 기운의 회복 습관도 받쳐 주니, 혼자 쉬는 시간을 챙기고 솔직한 한마디를 꺼내면 관계에 도움이 돼요.",
-    subLo:"보조축인 수 기운의 회복 습관은 아직 약하니, 하루 한 번 쉬는 틈을 만들고 짧게라도 말해 보면 관계에 도움이 돼요."
+    subHi:"보조축인 수 기운의 회복 습관도 받쳐 주니, <span class='d-key'>혼자 쉬는 시간</span>을 챙기고 솔직한 한마디를 꺼내면 관계에 도움이 돼요.",
+    subLo:"보조축인 수 기운의 회복 습관은 아직 약하니, <span class='d-key'>하루 한 번 쉬는 틈</span>을 만들고 짧게라도 말해 보면 관계에 도움이 돼요."
   },
   "성취":{
-    bornHi:"타고난 화 기운이 받쳐 주니 밀고 나가는 추진력이 강한 편이고,",
-    bornLo:"타고난 화 기운은 얇아 밀고 나가는 추진력이 약한 편인데,",
+    bornHi:"타고난 <span class='d-key'>화 기운</span>이 받쳐 주니 밀고 나가는 추진력이 강한 편이고,",
+    bornLo:"타고난 <span class='d-key'>화 기운</span>은 얇아 밀고 나가는 추진력이 약한 편인데,",
     habitHi:" 요즘 추진하는 습관은 꽤 살아 있어요.",
     habitLo:" 요즘 추진하는 습관은 약해 하던 일의 속도가 떨어지기 쉬워요.",
-    subHi:"보조축인 목 기운의 시작 습관도 받쳐 주니, 끝낼 일 하나를 정해 이번 주에 마무리하면 성취 쪽이 안정돼요.",
-    subLo:"보조축인 목 기운의 시작 습관은 아직 약하니, 가장 작은 첫 단계 하나만 정해 오늘 시작하면 성취 쪽이 안정돼요."
+    subHi:"보조축인 목 기운의 시작 습관도 받쳐 주니, <span class='d-key'>끝낼 일 하나</span>를 정해 이번 주에 마무리하면 성취 쪽이 안정돼요.",
+    subLo:"보조축인 목 기운의 시작 습관은 아직 약하니, <span class='d-key'>가장 작은 첫 단계 하나</span>만 정해 오늘 시작하면 성취 쪽이 안정돼요."
   }
 };
 /* ---------- 포스타입식 점진 블러 유료 미리보기 (영역 상세 풀이 · 달별 풀이) ----------
